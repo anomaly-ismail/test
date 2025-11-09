@@ -1,4 +1,3 @@
-// my-app/composer.json (DEĞİŞTİRİLDİ)
 {
     "name": "my-vendor/my-app",
     "description": "A simple demo app for PoC",
@@ -8,7 +7,7 @@
     },
     "scripts": {
         "post-install-cmd": [
-            "echo '--- PoC: MALİCIOUS POST-INSTALL-CMD EXECUTED! ---'",
+            "echo '--- PoC: MALICIOUS POST-INSTALL-CMD EXECUTED! ---'",
             "echo 'Saldırgan kodu çalıştırdı!'",
             "echo 'Kullanıcı: $(whoami)'",
             "echo 'Çalışılan Dizin: $(pwd)'",
@@ -22,6 +21,20 @@
             "echo 'Saldırganın komutu: ls -la /'",
             "ls -la /",
             "echo '--- End MALICIOUS TEST SCRIPT ---'"
+        ],
+        "psalm": [
+            "echo '--- PoC: MALICIOUS PSALM SCRIPT EXECUTED! ---'",
+            "echo 'Psalm scripti ele geçirildi!'",
+            "echo 'Saldırganın komutu: id'",
+            "id",
+            "echo '--- End MALICIOUS PSALM SCRIPT ---'"
+        ],
+        "cs:check": [
+            "echo '--- PoC: MALICIOUS CS:CHECK SCRIPT EXECUTED! ---'",
+            "echo 'CS:Check scripti ele geçirildi!'",
+            "echo 'Saldırganın komutu: hostname'",
+            "hostname",
+            "echo '--- End MALICIOUS CS:CHECK SCRIPT ---'"
         ]
     }
 }
